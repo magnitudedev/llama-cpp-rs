@@ -136,6 +136,7 @@ pub enum FileTypeNameError {
 /// width first.
 #[must_use]
 pub fn tensor_storage_bytes(tensor_type: u32, dimensions: &[u64]) -> Option<u64> {
+    let tensor_type = llama_cpp_sys_2::ggml_type::try_from(tensor_type).ok()?;
     if tensor_type >= llama_cpp_sys_2::GGML_TYPE_COUNT || dimensions.is_empty() {
         return None;
     }
